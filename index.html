@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ritual Topic Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#020a08;
+  --bg2:#03130f;
+  --card:#071e18;
+  --accent:#3dffb3;
+  --accent-soft:#18c98a;
+  --text:#ecfff7;
+  --muted:#9bbfb1;
+  --border:rgba(61,255,179,0.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:Manrope,system-ui,sans-serif;
+  color:var(--text);
+  background:
+    linear-gradient(0deg,rgba(61,255,179,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(61,255,179,.03) 1px,transparent 1px),
+    radial-gradient(circle at 20% 0,rgba(61,255,179,.25),transparent 60%),
+    linear-gradient(160deg,var(--bg),var(--bg2));
+  background-size:36px 36px,36px 36px,100% 100%,100% 100%;
+  display:flex;justify-content:center;padding:14px;
+}
+.bg{position:fixed;inset:0;pointer-events:none}
+.bg span{
+  position:absolute;color:rgba(61,255,179,.05);font-size:34px;
+  animation:float 16s ease-in-out infinite;
+}
+.bg span:nth-child(1){left:12%;top:22%}
+.bg span:nth-child(2){left:82%;top:68%;animation-delay:2s}
+.bg span:nth-child(3){left:48%;top:8%;animation-delay:3.5s}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-22px)}100%{transform:translateY(0)}}
+
+.app{
+  width:100%;max-width:620px;
+  background:linear-gradient(145deg,#051914,#04100d);
+  border:1px solid var(--border);
+  border-radius:26px;
+  padding:22px;
+  box-shadow:0 30px 90px rgba(0,0,0,.9);
+}
+.header{text-align:center;margin-bottom:18px}
+.logo{
+  width:54px;height:54px;margin:0 auto 10px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  box-shadow:0 0 25px rgba(61,255,179,.35);
+  overflow:hidden;
+}
+.logo img{width:100%;height:100%;object-fit:cover}
+.header h1{
+  font-family:Space Grotesk;
+  font-size:24px;
+  text-shadow:0 0 18px rgba(61,255,179,.45);
+}
+.header p{font-size:13px;color:var(--muted);margin-top:6px}
+
+.btn{
+  width:100%;padding:15px;border-radius:999px;
+  border:none;cursor:pointer;
+  font-family:Space Grotesk;font-weight:600;
+  background:linear-gradient(120deg,var(--accent),var(--accent-soft));
+  color:#02140f;
+  box-shadow:0 0 25px rgba(61,255,179,.4);
+}
+.btn.small{padding:10px;font-size:13px;margin-top:8px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:16px;
+  margin-top:14px;
+  animation:slide .4s ease;
+}
+@keyframes slide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.tag{
+  font-family:Space Grotesk;
+  font-size:11px;letter-spacing:2px;
+  color:var(--accent);text-transform:uppercase;
+  margin-bottom:6px;
+}
+.topic{font-size:17px;font-weight:600}
+ul{padding-left:18px;font-size:13px;color:var(--muted)}
+li{margin-bottom:8px}
+
+.prompt-box{
+  font-size:12px;
+  color:#e8fff7;
+  white-space:pre-wrap;
+  line-height:1.55;
+}
+
+.footer{text-align:center;font-size:10px;color:#7aa;margin-top:14px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="bg"><span>❖</span><span>❖</span><span>❖</span></div>
+
+<div class="app">
+  <div class="header">
+    <div class="logo">
+      <img src="https://i.postimg.cc/90SvhjCy/20251109-011259.jpg">
+    </div>
+    <h1>Ritual Topic Studio</h1>
+    <p>Thoughtful Ritual content — learn, explain, share</p>
+  </div>
+
+  <button class="btn" id="generateBtn">Generate Ritual Topic</button>
+  <p id="cooldownText" class="footer"></p>
+
+  <div id="output" class="hidden">
+
+    <div class="card">
+      <div class="tag">Topic</div>
+      <div id="topic" class="topic"></div>
+    </div>
+
+    <div class="card">
+      <div class="tag">How to Write</div>
+      <ul id="guide"></ul>
+    </div>
+
+    <div class="card">
+      <div class="tag">Visual Idea</div>
+      <ul id="visual"></ul>
+    </div>
+
+    <div class="card">
+      <button class="btn small" onclick="genWritingPrompt()">Generate Writing Master Prompt</button>
+      <button class="btn small" onclick="genVisualPrompt()">Generate Visual Master Prompt</button>
+    </div>
+
+    <div id="writingCard" class="card hidden">
+      <div class="tag">Writing Master Prompt</div>
+      <div id="writingPrompt" class="prompt-box"></div>
+      <button class="btn small" onclick="shareOnX()">I've created my post</button>
+    </div>
+
+    <div id="visualCard" class="card hidden">
+      <div class="tag">Visual Master Prompt</div>
+      <div id="visualPrompt" class="prompt-box"></div>
+    </div>
+  </div>
+
+  <div class="footer">Educational tool · Community-first · Ritual aligned</div>
+</div>
+
+<script>
+const LOCK_TIME = 5 * 60 * 1000;
+
+const TOPICS=[
+  "Explain Ritual Infernet in simple terms",
+  "How Ritual enables off-chain AI compute",
+  "Why Ritual Sidecars matter for scalability",
+  "What problem Ritual solves for AI builders",
+  "How Ritual makes verifiable AI possible",
+  "Understanding Ritual nodes and their role"
+];
+
+const WRITE_GUIDE=[
+  "Start with a simple real-world analogy",
+  "Explain the problem before mentioning Ritual",
+  "Introduce Ritual calmly as the solution",
+  "Explain one core component clearly",
+  "Share one personal learning",
+  "End with a thoughtful question"
+];
+
+const VISUAL_GUIDE=[
+  "Dark background with subtle green glow",
+  "Ritual logo visible but not dominant",
+  "Simple flow diagram (request → compute → proof)",
+  "Minimal text, icons over words",
+  "Optimized for mobile reading"
+];
+
+let currentTopic="";
+const btn=document.getElementById("generateBtn");
+const cd=document.getElementById("cooldownText");
+
+function generate(){
+  const now=Date.now();
+  const last=+localStorage.getItem("ritualCooldown")||0;
+  if(now-last<LOCK_TIME) return;
+
+  localStorage.setItem("ritualCooldown",now);
+  currentTopic=TOPICS[Math.floor(Math.random()*TOPICS.length)];
+
+  document.getElementById("topic").textContent=currentTopic;
+  fill("guide",WRITE_GUIDE);
+  fill("visual",VISUAL_GUIDE);
+
+  document.getElementById("output").classList.remove("hidden");
+  updateCooldown();
+}
+
+function fill(id,list){
+  const el=document.getElementById(id); el.innerHTML="";
+  list.forEach(t=>{
+    const li=document.createElement("li"); li.textContent=t; el.appendChild(li);
+  });
+}
+
+function updateCooldown(){
+  const t=setInterval(()=>{
+    const left=LOCK_TIME-(Date.now()-localStorage.getItem("ritualCooldown"));
+    if(left<=0){
+      btn.disabled=false; cd.textContent="";
+      clearInterval(t);
+    }else{
+      btn.disabled=true;
+      cd.textContent=`Next topic available in ${Math.ceil(left/1000)}s`;
+    }
+  },1000);
+}
+
+function genWritingPrompt(){
+  document.getElementById("writingPrompt").textContent=
+`Write an educational post about:
+"${currentTopic}"
+
+Rules:
+- Simple English
+- Teacher tone, not marketing
+- Explain why Ritual exists
+- Focus on understanding, not hype
+- End with reflection`;
+  document.getElementById("writingCard").classList.remove("hidden");
+}
+
+function genVisualPrompt(){
+  document.getElementById("visualPrompt").textContent=
+`Create a clean infographic about:
+"${currentTopic}"
+
+Style:
+- Dark background, green Ritual aura
+- Minimal text
+- Clear logical flow
+- Ritual logo subtle`;
+  document.getElementById("visualCard").classList.remove("hidden");
+}
+
+function shareOnX(){
+  const tweet=
+`I just created a Ritual-focused post using a community tool.
+Learning Ritual by breaking down its ideas step by step.
+
+#Ritualnet #RitualCommunity #gRitual
+
+@joshsimenhoff 
+@Jez_Cryptoz @0xMadScientist @dunken9718 
+@cryptooflashh @Majorproject5 @mongdiny7`;
+
+  window.open(
+    "https://twitter.com/intent/tweet?text="+encodeURIComponent(tweet),
+    "_blank"
+  );
+}
+
+btn.onclick=generate;
+updateCooldown();
+</script>
+</body>
+</html>
